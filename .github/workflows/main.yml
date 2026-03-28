@@ -14,13 +14,8 @@ concurrency:
 
 jobs:
   test:
-    name: Node.js ${{ matrix.node-version }}
+    name: Node.js 22
     runs-on: ubuntu-latest
-
-    strategy:
-      fail-fast: false
-      matrix:
-        node-version: [ 18, 22 ]
 
     steps:
       - name: Checkout
@@ -28,10 +23,10 @@ jobs:
         with:
           fetch-depth: 2
 
-      - name: Setup Node.js ${{ matrix.node-version }}
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -41,15 +36,9 @@ jobs:
         run: npm run build
 
       - name: Run coverage
-        if: matrix.node-version == 22
         run: npm run test:coverage:lcov
 
-      - name: Run tests
-        if: matrix.node-version == 18
-        run: npm run test
-
       - name: Upload coverage to Codecov
-        if: matrix.node-version == 22
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}

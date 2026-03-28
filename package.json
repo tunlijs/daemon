@@ -1,7 +1,7 @@
 {
   "name": "@tunli/daemon",
   "version": "1.0.0",
-  "description": "",
+  "description": "Internal shared daemon utilities for tunli-client and tunli-server",
   "license": "MIT",
   "author": "Pascal Pfeifer <pascal@tunli.app>",
   "sideEffects": false,
@@ -23,14 +23,14 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tunli/daemon.git"
+    "url": "git+https://github.com/tunlijs/daemon.git"
   },
   "bugs": {
-    "url": "https://github.com/tunli/daemon/issues"
+    "url": "https://github.com/tunlijs/daemon/issues"
   },
-  "homepage": "https://github.com/tunli/daemon#readme",
+  "homepage": "https://github.com/tunlijs/daemon#readme",
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "publishConfig": {
     "access": "public"
@@ -45,7 +45,7 @@
     "test:coverage:lcov": "npm run build && npx c8 --src src node --enable-source-maps --test"
   },
   "devDependencies": {
-    "@types/node": "^20.17.9",
+    "@types/node": "^22",
     "typescript": "^5.9.3"
   }
 }
